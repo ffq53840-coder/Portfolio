@@ -1,0 +1,4 @@
+# Preserve embedded HTML bytes for reproducible single-file builds on Windows.
+*.html -text
+*.mjs text eol=lf
+*.md text eol=lf
