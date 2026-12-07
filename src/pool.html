@@ -290,8 +290,10 @@ function floatFrame(now){
   }
 }
 requestAnimationFrame(floatFrame);
-function setWaterMotion(){projectPreview.updateMotion();if(paused||reducedMotion.matches){clearContact();wakes.length=0;}if(rippleEngine)rippleEngine.ripples(paused||reducedMotion.matches?'pause':'play')}
-function splash(x,y,radius=48,strength=.045){if(paused||reducedMotion.matches)return;wakes.push({x,y,age:0,radius,power:Math.min(2,strength/.021)});if(wakes.length>48)wakes.shift();if(rippleEngine)rippleEngine.ripples('drop',x,y,radius,strength);else cpuDrop(x,y,radius,strength)}
+let roomHidden=false;
+window.addEventListener("villa-pool-visibility",event=>{roomHidden=event.detail===false;setWaterMotion()});
+function setWaterMotion(){projectPreview.updateMotion();if(paused||reducedMotion.matches){clearContact();wakes.length=0;}if(rippleEngine)rippleEngine.ripples(roomHidden||paused||reducedMotion.matches?'pause':'play')}
+function splash(x,y,radius=48,strength=.045){if(roomHidden||paused||reducedMotion.matches)return;wakes.push({x,y,age:0,radius,power:Math.min(2,strength/.021)});if(wakes.length>48)wakes.shift();if(rippleEngine)rippleEngine.ripples('drop',x,y,radius,strength);else cpuDrop(x,y,radius,strength)}
 $('play').onclick=()=>{if(reducedMotion.matches)return;if(paused){paused=false;syncMotion();setWaterMotion()}for(let i=0;i<4;i++)splash(w*(.15+Math.random()*.7),h*(.15+Math.random()*.7),Math.max(w,h)*.07,.026)};
 
 let lastWakePoint = null;
@@ -479,7 +481,7 @@ function drawCpu() {
 }
 const SKY=[.66,.88,.96], CAUSTIC=[51,87,56];
 function cpuFrame(now){
-  requestAnimationFrame(cpuFrame);const dt=Math.min(100,now-(previousTime||now));previousTime=now;if(paused||document.hidden||reducedMotion.matches)return;
+  requestAnimationFrame(cpuFrame);const dt=Math.min(100,now-(previousTime||now));previousTime=now;if(roomHidden||paused||document.hidden||reducedMotion.matches)return;
   const tick=1000*Math.sqrt(.48)/(.289*Math.max(gw,gh));
   accumulator=Math.min(accumulator+dt,8*tick);waterTime+=dt/1000;
   let steps=0;while(accumulator>=tick){cpuStep();accumulator-=tick;steps++}if(steps)drawCpu();

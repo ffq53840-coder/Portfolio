@@ -2,6 +2,10 @@
 
 泳池主题的中英双语静态作品集，交互灵感来自 [kiabai.me](https://kiabai.me/)。当前版本以泳池为首页，点击浮标即可打开 LockedIn AI、CourierVerse 和 Dark Sand 的详情。[线上预览](https://portfolio-public.trustworthyhedgehog5.chatgpt.site/)
 
+## 桌面别墅框架
+
+在庭院右侧点「推门进客厅」。电视通往体感游戏案例占位页；卧室书桌的显示器和手机分别使用 LockedIn AI 与 CourierVerse 演示详情。顶部「空间导航」支持直达，链接片段如 `#living/game`、`#bedroom/pc`、`#bedroom/app`。房间布局、设备热区与导航位于 `src/shell.html`。
+
 ## 修改网站
 
 - `src/pool.html` 包含泳池、水波、漂浮图标、悬停预览和首页资料。要让所有访客看到新的默认资料，请修改这里的默认数据。

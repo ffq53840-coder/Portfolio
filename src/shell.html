@@ -22,11 +22,46 @@
   .focus-actions button { min-width: 44px; min-height: 40px; }
 }
 
+
+.villa-room{--wall:#d5d9cf;--floor:#a79377;--ink:#263d38;position:absolute;inset:0;overflow:hidden;background:linear-gradient(115deg,#f0eee3 0%,var(--wall) 65%,#aab8aa);color:var(--ink);isolation:isolate}
+.villa-room[hidden],.villa-entry[hidden]{display:none}
+.villa-room:before{content:"";position:absolute;right:0;inset-block:0;width:16%;background:#a0aea2;clip-path:polygon(0 12%,100% 0,100% 100%,0 69%)}
+.villa-room:after{content:"";position:absolute;inset:68% 0 0;z-index:-1;background:linear-gradient(155deg,#af9b80,#d5c6af);clip-path:polygon(0 0,84% 0,100% 16%,100% 100%,0 100%)}
+.room-heading{position:absolute;left:7%;top:19%;margin:0;font-size:clamp(42px,5.4vw,88px);line-height:1;letter-spacing:-.07em;font-weight:600}
+.villa-room button,.villa-entry{font:inherit;color:inherit;cursor:pointer}
+.villa-entry{position:absolute;z-index:2;right:2.4%;top:45%;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:6px;border:1px solid #587873;background:#edf4ed;color:#204641;box-shadow:0 4px 14px #153f4820;font-weight:700}
+.entry-glass{display:inline-block;width:28px;height:40px;border:2px solid #496b65;background:linear-gradient(90deg,#bad6d4 48%,#547872 49% 53%,#d9e9e3 54%)}
+.room-door{position:absolute;bottom:32%;left:8%;height:29%;min-height:120px;width:12%;border:6px solid #617269;background:linear-gradient(90deg,#9ab9b4 48%,#5a726d 49% 51%,#bfd3c8 52%);box-shadow:inset 0 0 0 2px #e8eade}
+.room-door span,.device-tag{display:inline-block;background:#f4f4e9;color:#30463e;padding:6px 12px;border-radius:3px;font-size:14px;font-weight:700}
+.device-face{position:absolute;border:solid #223632;background:#244a47;box-shadow:8px 13px 17px #243e3824;display:grid;place-items:center;transition:filter .2s}
+.device-face:hover,.room-door:hover,.villa-entry:hover{filter:brightness(1.1)}
+.device-face:focus-visible,.room-door:focus-visible,.villa-entry:focus-visible{outline:4px solid #de8b38;outline-offset:4px}
+.device-face .device-tag{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);white-space:nowrap}
+.tv-face{left:37%;top:23%;width:33%;height:30%;border-width:8px;border-radius:5px;background:radial-gradient(ellipse at 58% 64%,#597e64,#1f4e47 75%)}
+.tv-face i{width:48%;height:53%;border:2px solid #c8e6b08c;border-radius:65% 32% 60% 36%;transform:rotate(-16deg)}
+.media-bench,.desk-top{position:absolute;left:33%;top:58%;width:41%;height:9%;background:linear-gradient(#bdac90 10%,#85785f 11%);box-shadow:5px 12px 13px #2a3a332c}
+.room-seat{position:absolute;left:8%;bottom:-7%;width:37%;height:25%;border-radius:32px 36px 0 0;background:#89998b;box-shadow:inset -20px 12px 0 #9dac9d}
+.bedroom{--wall:#d0d6df;--ink:#313e51;background:linear-gradient(120deg,#f1efe7,#bdc8d0)}
+.desk-top{top:65%;left:32%;width:46%;height:3%;background:#85735d}
+.desk-top:before,.desk-top:after{content:"";position:absolute;top:100%;width:3%;height:17vh;background:#655e52}
+.desk-top:before{left:4%}.desk-top:after{right:4%}
+.monitor-face{top:32%;left:39%;width:24%;height:25%;border-width:7px;border-radius:7px;background:linear-gradient(140deg,#8db9b4,#42666a)}
+.monitor-face:after{content:"";position:absolute;left:45%;top:100%;width:10%;height:8vh;background:#495653}
+.phone-face{top:49%;left:68%;width:4.5%;height:15%;border-width:4px;border-radius:10px;background:linear-gradient(145deg,#e5a882,#ad725e)}
+.phone-face .device-tag{top:110%;bottom:auto}
+.room-exit{position:absolute;right:5%;bottom:20%;border:1px solid #87998e;background:#f8f6eb;padding:10px 16px;border-radius:5px;font-weight:650!important}
+.night .villa-room{filter:brightness(.76)}
+.villa-menu{position:relative;pointer-events:auto}
+.villa-menu summary{cursor:pointer;list-style:none;background:#f7f7eb;color:#24474d;border-radius:25px;padding:10px 15px;font-weight:700;font-size:14px}
+.villa-menu nav{position:absolute;right:0;top:calc(100% + 8px);min-width:175px;display:grid;gap:3px;background:#fbfbf2;padding:8px;border:1px solid #acbbb2;border-radius:10px;box-shadow:0 9px 24px #123b4929}
+.villa-menu nav a{display:block;color:#234741;text-decoration:none;padding:8px 10px;font-size:15px}.villa-menu nav a:hover,.villa-menu nav a:focus-visible{background:#e2ece4}
+.villa-game{min-height:100%;padding:10%;background:#e3ecdc;color:#263e34}.villa-game h1{font-size:clamp(36px,5vw,70px);margin:.35em 0}
 </style></head><body>
 <div class="world-frame"><div class="world" id="world">
-<section class="scene active" id="poolScene" aria-label="泳池全景"><iframe class="pool-frame" id="poolFrame" title="互动泳池"></iframe></section>
+<section class="scene active" id="poolScene" aria-label="泳池全景"><iframe class="pool-frame" id="poolFrame" title="互动泳池"></iframe><button class="villa-entry" id="villaEntry" data-route="living"><i class="entry-glass" aria-hidden="true"></i><span data-zh="推门进客厅" data-en="Enter living room">推门进客厅</span></button></section><section id="living" class="villa-room" aria-labelledby="livingHeading" hidden><h1 tabindex="-1" class="room-heading" id="livingHeading" data-zh="客厅" data-en="Living room">客厅</h1><button type="button" class="room-door" data-route="pool"><span data-zh="泳池庭院" data-en="Courtyard">泳池庭院</span></button><div class="media-bench" aria-hidden="true"></div><button type="button" class="device-face tv-face" data-route="living/game"><i aria-hidden="true"></i><span class="device-tag" data-zh="体感游戏 UI" data-en="Motion game UI">体感游戏 UI</span></button><div class="room-seat" aria-hidden="true"></div><button type="button" class="room-exit" data-route="bedroom"><span data-zh="去卧室书桌" data-en="Bedroom desk">去卧室书桌</span></button></section>
+<section id="bedroom" class="villa-room bedroom" aria-labelledby="bedroomHeading" hidden><h1 tabindex="-1" class="room-heading" id="bedroomHeading" data-zh="卧室书桌" data-en="Bedroom desk">卧室书桌</h1><button type="button" class="room-door" data-route="living"><span data-zh="回客厅" data-en="Living room">回客厅</span></button><div class="desk-top" aria-hidden="true"></div><button type="button" class="device-face monitor-face" data-route="bedroom/pc"><i aria-hidden="true"></i><span class="device-tag" data-zh="PC 端界面" data-en="Desktop UI">PC 端界面</span></button><button type="button" class="device-face phone-face" data-route="bedroom/app"><i aria-hidden="true"></i><span class="device-tag" data-zh="App 端界面" data-en="App UI">App 端界面</span></button></section>
 </div></div>
-<header class="topbar"><button class="brand" data-camera="OVERVIEW_POOL"><b>kb.</b> KIA BAI <span> · &nbsp; DESIGN / CODE / PLAY</span></button><div class="top-actions"><button id="language">EN / 中</button><button id="theme" aria-label="切换昼夜">☾</button><button id="editProfile" data-zh="编辑资料" data-en="Edit profile">编辑资料</button><button id="motion" aria-label="切换动效">◌ <span data-zh="动效" data-en="Motion">动效</span></button></div></header>
+<header class="topbar"><button class="brand" data-camera="OVERVIEW_POOL"><b>kb.</b> KIA BAI <span> · &nbsp; DESIGN / CODE / PLAY</span></button><div class="top-actions"><details id="villaMenu" class="villa-menu"><summary data-zh="空间导航" data-en="Explore">空间导航</summary><nav><a href="#pool" data-route="pool" data-zh="泳池庭院" data-en="Courtyard">泳池庭院</a><a href="#living" data-route="living" data-zh="客厅" data-en="Living room">客厅</a><a href="#bedroom" data-route="bedroom" data-zh="卧室书桌" data-en="Bedroom desk">卧室书桌</a><a href="#living/game" data-route="living/game" data-zh="体感游戏 UI" data-en="Motion game UI">体感游戏 UI</a><a href="#bedroom/pc" data-route="bedroom/pc" data-zh="PC 端界面" data-en="Desktop UI">PC 端界面</a><a href="#bedroom/app" data-route="bedroom/app" data-zh="App 端界面" data-en="App UI">App 端界面</a></nav></details><button id="language">EN / 中</button><button id="theme" aria-label="切换昼夜">☾</button><button id="editProfile" data-zh="编辑资料" data-en="Edit profile">编辑资料</button><button id="motion" aria-label="切换动效">◌ <span data-zh="动效" data-en="Motion">动效</span></button></div></header>
 <div class="focus-actions"><button id="back">← <span data-zh="返回泳池" data-en="Back to pool">返回泳池</span> <small> ESC</small></button><div class="arrows"><button id="prev" aria-label="上一个作品">‹</button><button id="next" aria-label="下一个作品">›</button></div></div>
 <div class="screen-stage" id="screenStage" aria-hidden="true"><div class="screen-frame" id="screenFrame"><div class="screen-view" id="screenView"></div></div></div>
 
@@ -50,48 +85,104 @@ const poolTargets = {
 function poolTarget(state) {
   return poolFrame.contentDocument?.querySelector(poolTargets[state]);
 }
-function leaveDetail() {
-  const target = poolTarget(current);
-  camera('OVERVIEW_POOL');
-  target?.focus({preventScroll:true});
-}
-function tr(pair){return pair[english?1:0]}function applyLanguage(){document.documentElement.lang=english?'en':'zh-CN';document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset[english?'en':'zh']);if(current.startsWith('FOCUS_'))renderScreen(current);try{let d=poolFrame.contentDocument;if(d&&d.documentElement.lang!==(english?'en':'zh-CN'))d.getElementById('lang').click()}catch(e){}}
+
+function tr(pair){return pair[english?1:0]}function applyLanguage(){document.documentElement.lang=english?'en':'zh-CN';document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset[english?'en':'zh']);if(current.startsWith('FOCUS_')){renderScreen(current);updateBackLabel()}try{let d=poolFrame.contentDocument;if(d&&d.documentElement.lang!==(english?'en':'zh-CN'))d.getElementById('lang').click()}catch(e){}}
 function meta(c){return ['Role · '+c.role,'Platform · '+c.platform,'Tools · Figma / Prototype'].map(t=>'<span>'+t+'</span>').join('')}
-function renderScreen(state){screenView.scrollTop=0;screenFrame.dataset.type=state.replace('FOCUS_','');screenStage.classList.toggle('about-stage',state==='FOCUS_ABOUT');if(state==='FOCUS_ABOUT'){let saved={};try{saved=JSON.parse(localStorage.getItem('poolfolio-content'))||{}}catch(e){}let name=english?(saved.nameEn||'Your Name'):(saved.name||'你的名字');let bio=saved.bio||'这里是我的个人介绍空间。\n\n从好奇出发，把灵感变成可用、好玩的体验。';screenView.innerHTML='<article class="about-content"><span class="case-eyebrow">01 / ABOUT ME</span><h1></h1><p class="about-bio"></p><div class="about-grid"><div class="about-card"><small>THE STORY</small>'+ (english?'A curious designer, exploring the space between people and technology.':'从观察日常开始，用设计连接人与技术。这里可以填写你的经历和转型故事。') +'</div><div class="about-card"><small>LET’S CONNECT</small><span class="contact-value"></span></div></div><span class="case-eyebrow">DESIGN · PLAY · HUMANITY</span></article>';screenView.querySelector('h1').textContent=english?'Hello, I’m '+name+'.':'你好，我是'+name+'。';screenView.querySelector('.about-bio').textContent=bio;let contact=screenView.querySelector('.contact-value');if(saved.email){let a=document.createElement('a');a.href='mailto:'+saved.email;a.textContent=saved.email+' ↗';contact.append(a)}else contact.textContent=english?'Your email can go here.':'在这里添加你的联系方式。';return}
+function renderScreen(state){screenView.scrollTop=0;screenFrame.dataset.type=state.replace('FOCUS_','');screenStage.classList.toggle('about-stage',state==='FOCUS_ABOUT');if(state==='FOCUS_GAME'){screenView.innerHTML='<article class="villa-game"><h1>'+tr(['体感游戏 UI','Motion game UI'])+'</h1><p>'+tr(['项目演示与设计过程待添加。','The project demo and design process will be added here.'])+'</p></article>';return}if(state==='FOCUS_ABOUT'){let saved={};try{saved=JSON.parse(localStorage.getItem('poolfolio-content'))||{}}catch(e){}let name=english?(saved.nameEn||'Your Name'):(saved.name||'你的名字');let bio=saved.bio||'这里是我的个人介绍空间。\n\n从好奇出发，把灵感变成可用、好玩的体验。';screenView.innerHTML='<article class="about-content"><span class="case-eyebrow">01 / ABOUT ME</span><h1></h1><p class="about-bio"></p><div class="about-grid"><div class="about-card"><small>THE STORY</small>'+ (english?'A curious designer, exploring the space between people and technology.':'从观察日常开始，用设计连接人与技术。这里可以填写你的经历和转型故事。') +'</div><div class="about-card"><small>LET’S CONNECT</small><span class="contact-value"></span></div></div><span class="case-eyebrow">DESIGN · PLAY · HUMANITY</span></article>';screenView.querySelector('h1').textContent=english?'Hello, I’m '+name+'.':'你好，我是'+name+'。';screenView.querySelector('.about-bio').textContent=bio;let contact=screenView.querySelector('.contact-value');if(saved.email){let a=document.createElement('a');a.href='mailto:'+saved.email;a.textContent=saved.email+' ↗';contact.append(a)}else contact.textContent=english?'Your email can go here.':'在这里添加你的联系方式。';return}
 let c=cases[state];screenView.innerHTML='<article style="--case-bg:'+c.bg+';--case-ink:'+c.ink+'"><section class="case-hero"><div><div class="case-eyebrow">'+c.type+' / SELECTED WORK</div><h1>'+tr(c.title)+'</h1><p>'+tr(c.summary)+'</p><div class="metadata">'+meta(c)+'</div></div><span class="case-number">'+c.num+' / 04</span></section><div class="case-body"><div class="section-head"><div><span class="index">01 / THE WORK IN MOTION</span><h2>'+(english?'See it in motion.':'让作品动起来。')+'</h2></div><p>'+(english?c.demoNote[1]:c.demoNote[0])+'</p></div><div class="motion-demo"><video muted loop playsinline aria-label="项目演示占位画面"></video><span class="demo-caption">'+c.icon+' &nbsp; '+c.type+' · MOTION PLACEHOLDER</span></div><div class="section-head"><div><span class="index">02 / DRAG TO COMPARE</span><h2>'+(english?'From idea to experience.':'从想法，到真实体验。')+'</h2></div><p>'+(english?'Drag across to compare the starting point and the final direction.':'拖动分割线，比较初始方案与最终设计方向。')+'</p></div><div class="compare"><div class="before"><small>BEFORE / WIREFRAME</small><strong>01 /<br>THE IDEA.</strong><small>STRUCTURE · FLOW · PURPOSE</small></div><div class="after"><small>AFTER / THE EXPERIENCE</small><strong>02 /<br>MADE REAL.</strong><small>FORM · FEELING · DETAIL</small></div><input type="range" min="0" max="100" value="50" aria-label="'+(english?'Compare the two designs':'比较两个设计方案')+'"></div><div class="section-head"><div><span class="index">03 / INTERACTION STATES</span><h2>'+(english?'Little moments matter.':'每个小细节，都有回应。')+'</h2></div><p>'+(english?'Choose a state to preview the interaction.':'点击状态，预览交互反馈。')+'</p></div><div class="switches"><button class="active" data-state="idle">Idle / 默认态</button><button data-state="hover">Hover / 交互态</button><button data-state="hit">Hit / 打击反馈</button><button data-state="win">Win / 结算动效</button></div><div class="state-demo" data-state="idle"><div class="state-orb">✳</div></div><div class="case-end">'+c.num+' / 04 &nbsp; · &nbsp; POOLFOLIO — A LITTLE WORLD OF IDEAS</div></div></article>';let slider=screenView.querySelector('.compare input');slider.addEventListener('input',()=>slider.parentElement.style.setProperty('--split',slider.value+'%'));screenView.querySelectorAll('[data-state]').forEach(b=>{if(b.tagName!=='BUTTON')return;b.onclick=()=>{screenView.querySelectorAll('.switches button').forEach(x=>x.classList.toggle('active',x===b));screenView.querySelector('.state-demo').dataset.state=b.dataset.state}});startDemo(screenView.querySelector('video'),state)}
 let demoRAF=0,stream=null;function startDemo(video,state){if(demoRAF)cancelAnimationFrame(demoRAF);if(stream)stream.getTracks().forEach(t=>t.stop());let canvas=document.createElement('canvas');canvas.width=960;canvas.height=480;let ctx=canvas.getContext('2d'),t0=performance.now();function frame(t){if(!video.isConnected)return;let u=(t-t0)/1000,colors=state==='FOCUS_TV'?['#b8dcd0','#e4ac89']:state==='FOCUS_MONITOR'?['#c3e0da','#e9f5ec']:state==='FOCUS_LAPTOP'?['#edc2aa','#f7e9d4']:['#a3d3c4','#e6ead5'];let g=ctx.createLinearGradient(0,0,960,480);g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);ctx.fillStyle=g;ctx.fillRect(0,0,960,480);ctx.fillStyle='#ffffff66';ctx.beginPath();ctx.ellipse(480,410,300,45,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff9';ctx.fillRect(105,75,245,190);ctx.fillStyle='#426a6888';ctx.font='600 22px sans-serif';ctx.fillText(state==='FOCUS_TV'?'MOVE / PLAY':'DESIGN / EXPLORE',140,115);ctx.fillStyle='#fffb';ctx.font='700 66px sans-serif';ctx.fillText(state==='FOCUS_TV'?'MOVE':'CREATE',120,205);let x=635+Math.sin(u*.9)*12;ctx.strokeStyle='#315f60';ctx.lineWidth=22;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,225);ctx.lineTo(x,320);ctx.moveTo(x,245);ctx.lineTo(x-55,195+Math.sin(u*2)*28);ctx.moveTo(x,245);ctx.lineTo(x+65,190+Math.cos(u*2)*28);ctx.moveTo(x,320);ctx.lineTo(x-45,390);ctx.moveTo(x,320);ctx.lineTo(x+50,390);ctx.stroke();ctx.fillStyle='#f4c5a3';ctx.beginPath();ctx.arc(x,185,36,0,7);ctx.fill();ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.arc(795,110,40+Math.sin(u)*4,0,7);ctx.fill();if(!paused&&!reduced.matches)demoRAF=requestAnimationFrame(frame)}frame(t0);if(canvas.captureStream){stream=canvas.captureStream(30);video.srcObject=stream;video.play().catch(()=>{})}else video.poster=canvas.toDataURL()}
-function camera(state) {
-  const focused = Object.hasOwn(poolTargets, state);
-  if (!focused && state !== 'OVERVIEW_POOL') return;
+
+const villaRoutes = {
+  pool: 'OVERVIEW_POOL', living: 'ROOM_LIVING', bedroom: 'ROOM_BEDROOM',
+  'living/game': 'FOCUS_GAME', 'bedroom/pc': 'FOCUS_MONITOR', 'bedroom/app': 'FOCUS_TV',
+  'pool/about': 'FOCUS_ABOUT', 'pool/lockedin': 'FOCUS_MONITOR', 'pool/courier': 'FOCUS_TV',
+  'pool/darksand': 'FOCUS_LAPTOP', 'pool/play': 'FOCUS_PHONE'
+};
+let route = '';
+function locationRoute() {
+  const key = location.hash.slice(1);
+  return Object.hasOwn(villaRoutes, key) ? key : 'pool';
+}
+function go(key) {
+  if (!Object.hasOwn(villaRoutes, key)) return;
+  $('villaMenu').open = false;
+  if (locationRoute() !== key) history.pushState(null, '', '#' + key);
+  showRoute();
+}
+function notifyPoolVisibility(){poolFrame.contentWindow?.dispatchEvent(new CustomEvent('villa-pool-visibility',{detail:route==='pool'}))}
+function updateBackLabel() {
+  const name = {pool:['返回泳池','Back to pool'],living:['返回客厅','Back to living room'],bedroom:['返回书桌','Back to desk']};
+  $('back').querySelector('span').textContent = tr(name[route.split('/')[0]]);
+}
+function showRoute(force = false) {
+  const key = locationRoute();
+  if (!force && route === key) return;
+  const previous = route;
+  route = key;
+  const room = key.split('/')[0];
+  const focused = key.includes('/');
   clearTimeout(readyTimer);
-  current = state;
+  if (demoRAF) cancelAnimationFrame(demoRAF);
+  if (stream) stream.getTracks().forEach(track => track.stop());
+  current = villaRoutes[key];
+  $('villaMenu').open = false;
   document.body.classList.remove('ready');
   document.body.classList.toggle('focused', focused);
+  poolScene.classList.toggle('active', room === 'pool');
+  poolScene.inert = room !== 'pool' || focused;
+  notifyPoolVisibility();
+  for (const id of ['living','bedroom']) {
+    $(id).hidden = room !== id;
+    $(id).inert = focused || room !== id;
+  }
+  if (focused || room !== 'pool') poolFrame.contentWindow?.dispatchEvent(new Event('pool-preview-close'));
   screenStage.inert = !focused;
-  poolScene.inert = focused;
-  screenStage.setAttribute('aria-hidden', String(!focused));
+  screenStage.setAttribute('aria-hidden',String(!focused));
+  world.style.transform = 'none';
   if (!focused) {
     screenView.replaceChildren();
-    if (demoRAF) cancelAnimationFrame(demoRAF);
-    if (stream) stream.getTracks().forEach(track => track.stop());
-    world.style.transform = 'none';
+    const lastDevice = previous.startsWith(key+'/') && (room === 'pool' ? poolTarget(villaRoutes[previous]) : $(room).querySelector('[data-route="'+previous+'"]'));
+    if (lastDevice) lastDevice.focus({preventScroll:true});
+    else if (room !== 'pool') $(room+'Heading').focus({preventScroll:true});
+    else if (previous) $('villaEntry').focus({preventScroll:true});
     return;
   }
-  poolFrame.contentWindow?.dispatchEvent(new Event('pool-preview-close'));
-  $('prev').hidden = $('next').hidden = state === 'FOCUS_ABOUT';
-  renderScreen(state);
-  const rect = poolTarget(state)?.getBoundingClientRect();
-  if (rect?.width && rect.height) {
-    const scale = Math.min(innerWidth * .72 / rect.width, innerHeight * .68 / rect.height, 5);
-    const x = innerWidth / 2 - (rect.left + rect.width / 2) * scale;
-    const y = innerHeight / 2 - (rect.top + rect.height / 2) * scale;
-    world.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
+  const showArrows = room === 'pool' && current !== 'FOCUS_ABOUT';
+  $('prev').hidden = $('next').hidden = !showArrows;
+  updateBackLabel();
+  renderScreen(current);
+  const device = room === 'pool' ? poolTarget(current) : $(room).querySelector('[data-route="'+key+'"]');
+  if (device) {
+    // Use local layout coordinates so an interrupted zoom never compounds its transform.
+    let left = 0, top = 0;
+    for(let el = device; el && el !== world; el=el.offsetParent){left+=el.offsetLeft;top+=el.offsetTop}
+    const box = room === 'pool' ? device.getBoundingClientRect() : {left, top, width:device.offsetWidth, height:device.offsetHeight};
+    if (box.width && box.height) {
+      const scale = Math.min(innerWidth*.78/box.width,innerHeight*.70/box.height,5);
+      const x = innerWidth/2 - (box.left+box.width/2)*scale;
+      const y = innerHeight/2 - (box.top+box.height/2)*scale;
+      world.style.transform = 'translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
+    }
   }
-  readyTimer = setTimeout(() => {
-    document.body.classList.add('ready');
-    screenView.focus({preventScroll:true});
-  }, paused || reduced.matches ? 0 : 780);
+  readyTimer=setTimeout(()=>{document.body.classList.add('ready');screenView.focus({preventScroll:true})},paused||reduced.matches?0:600);
 }
+function leaveDetail(){go(route.split('/')[0])}
+function camera(state){
+  const key=Object.keys(villaRoutes).find(r=>r.startsWith('pool/')&&villaRoutes[r]===state);
+  if (state==='OVERVIEW_POOL') go('pool');
+  else if(key) go(key);
+}
+document.addEventListener('click',event=>{
+  const target=event.target.closest('[data-route]');
+  if(target){event.preventDefault();go(target.dataset.route)}
+  else if(!event.target.closest('#villaMenu')) $('villaMenu').open=false;
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && $('villaMenu').open){event.stopImmediatePropagation();$('villaMenu').open=false;$('villaMenu').querySelector('summary').focus()}
+},true);
+window.addEventListener('hashchange',()=>showRoute());
+window.addEventListener('popstate',()=>showRoute());
+
 document.querySelector('.brand').onclick = () => camera('OVERVIEW_POOL');
-$('back').onclick=leaveDetail;$('prev').onclick=()=>camera(devices[(devices.indexOf(current)+devices.length-1)%devices.length]);$('next').onclick=()=>camera(devices[(devices.indexOf(current)+1)%devices.length]);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current.startsWith('FOCUS_'))$('back').click()});window.addEventListener('message',e=>{if(e.source!==poolFrame.contentWindow||!e.data||e.data.type!=='poolfolio-camera')return;camera('FOCUS_'+e.data.target)});$('language').onclick=()=>{english=!english;applyLanguage()};$('editProfile').onclick=()=>{camera('OVERVIEW_POOL');setTimeout(()=>{try{poolFrame.contentDocument.getElementById('edit').click()}catch(e){}},paused?0:600)};poolFrame.addEventListener('load',()=>{try{let d=poolFrame.contentDocument;if(d.documentElement.lang!==(english?'en':'zh-CN'))d.getElementById('lang').click();if(night&&!d.body.classList.contains('night'))d.getElementById('theme').click()}catch(e){}});$('theme').onclick=()=>{night=!night;document.body.classList.toggle('night',night);$('theme').textContent=night?'☀':'☾';try{poolFrame.contentDocument.getElementById('theme').click()}catch(e){}};$('motion').onclick=()=>{if(reduced.matches)return;paused=!paused;document.body.classList.toggle('reduced',paused);$('motion').setAttribute('aria-pressed',String(!paused));try{poolFrame.contentDocument.getElementById('motion').click()}catch(e){}if(current.startsWith('FOCUS_')&&current!=='FOCUS_ABOUT')renderScreen(current)};reduced.addEventListener('change',()=>{if(reduced.matches)paused=true;document.body.classList.toggle('reduced',paused)});document.addEventListener('pointermove',e=>{if(current!=='OVERVIEW_POOL'||paused||reduced.matches||matchMedia('(pointer:coarse)').matches)return;let x=(e.clientX/innerWidth-.5)*5,y=(e.clientY/innerHeight-.5)*5;world.style.transform='translate3d('+(-x)+'px,'+(-y)+'px,0) scale(1.01) rotateX('+(-y/20)+'deg) rotateY('+(x/20)+'deg)'});window.addEventListener('resize',()=>{if(current.startsWith('FOCUS_'))camera(current)});screenView.tabIndex=-1;document.body.classList.toggle('reduced',paused);camera('OVERVIEW_POOL');
+$('back').onclick=leaveDetail;$('prev').onclick=()=>camera(devices[(devices.indexOf(current)+devices.length-1)%devices.length]);$('next').onclick=()=>camera(devices[(devices.indexOf(current)+1)%devices.length]);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current.startsWith('FOCUS_'))$('back').click()});window.addEventListener('message',e=>{if(e.source!==poolFrame.contentWindow||!e.data||e.data.type!=='poolfolio-camera')return;camera('FOCUS_'+e.data.target)});$('language').onclick=()=>{english=!english;applyLanguage()};$('editProfile').onclick=()=>{camera('OVERVIEW_POOL');setTimeout(()=>{try{poolFrame.contentDocument.getElementById('edit').click()}catch(e){}},paused?0:600)};poolFrame.addEventListener('load',()=>{notifyPoolVisibility();try{let d=poolFrame.contentDocument;if(d.documentElement.lang!==(english?'en':'zh-CN'))d.getElementById('lang').click();if(night&&!d.body.classList.contains('night'))d.getElementById('theme').click()}catch(e){}});$('theme').onclick=()=>{night=!night;document.body.classList.toggle('night',night);$('theme').textContent=night?'☀':'☾';try{poolFrame.contentDocument.getElementById('theme').click()}catch(e){}};$('motion').onclick=()=>{if(reduced.matches)return;paused=!paused;document.body.classList.toggle('reduced',paused);$('motion').setAttribute('aria-pressed',String(!paused));try{poolFrame.contentDocument.getElementById('motion').click()}catch(e){}if(current.startsWith('FOCUS_')&&current!=='FOCUS_ABOUT')renderScreen(current)};reduced.addEventListener('change',()=>{if(reduced.matches)paused=true;document.body.classList.toggle('reduced',paused)});document.addEventListener('pointermove',e=>{if(current!=='OVERVIEW_POOL'||paused||reduced.matches||matchMedia('(pointer:coarse)').matches)return;let x=(e.clientX/innerWidth-.5)*5,y=(e.clientY/innerHeight-.5)*5;world.style.transform='translate3d('+(-x)+'px,'+(-y)+'px,0) scale(1.01) rotateX('+(-y/20)+'deg) rotateY('+(x/20)+'deg)'});window.addEventListener('resize',()=>{if(current.startsWith('FOCUS_'))showRoute(true)});screenView.tabIndex=-1;document.body.classList.toggle('reduced',paused);showRoute();
 </script></body></html>
